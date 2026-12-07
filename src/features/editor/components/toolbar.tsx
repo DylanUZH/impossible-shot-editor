@@ -185,6 +185,17 @@ export const Toolbar = memo(function Toolbar({
           <ArrowLeft className="h-4 w-4" />
         </Button>
 
+        <Button variant="outline" size="sm" asChild>
+          <a
+            href="https://impossible-shot.lovable.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open The Impossible Shot in a new tab"
+          >
+            ↗ Back to The Impossible Shot
+          </a>
+        </Button>
+
         <UnsavedChangesDialog
           open={showUnsavedDialog}
           onOpenChange={setShowUnsavedDialog}
