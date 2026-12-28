@@ -112,6 +112,19 @@ export function WorkspaceGateSplash({ status, error, onPickFolder, onReconnect }
             </Button>
           </div>
         )}
+
+        <div className="mt-6">
+          <Button variant="outline" size="lg" asChild>
+            <a
+              href="https://impossible-shot.lovable.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open The Impossible Shot in a new tab"
+            >
+              ↗ Back to The Impossible Shot
+            </a>
+          </Button>
+        </div>
       </div>
     </div>
   )
