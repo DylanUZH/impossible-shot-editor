@@ -7,7 +7,7 @@ import en from './locales/en.json'
 
 const log = createLogger('i18n')
 
-export const I18N_STORAGE_KEY = 'freecut-language'
+export const I18N_STORAGE_KEY = 'impossible-editor-language'
 
 type LocaleTree = Record<string, unknown>
 
@@ -86,7 +86,7 @@ void i18n
       escapeValue: false,
     },
     detection: {
-      order: ['localStorage', 'navigator'],
+      order: ['localStorage'],
       lookupLocalStorage: I18N_STORAGE_KEY,
       caches: ['localStorage'],
       convertDetectedLanguage: resolveSupportedLanguage,
@@ -138,10 +138,9 @@ export async function changeAppLanguage(lang: string): Promise<void> {
 export const i18nReady: Promise<void> = (async () => {
   const persistedLanguage =
     typeof localStorage === 'undefined' ? null : localStorage.getItem(I18N_STORAGE_KEY)
-  const detectedLanguage = typeof navigator === 'undefined' ? DEFAULT_LANGUAGE : navigator.language
-  const initial = resolveSupportedLanguage(
-    persistedLanguage ?? detectedLanguage,
-  )
+const initial = resolveSupportedLanguage(
+  persistedLanguage ?? DEFAULT_LANGUAGE,
+)
   if (initial !== DEFAULT_LANGUAGE) await loadLanguageResources(initial)
 })().catch((err) => {
   log.error('Failed to preload language resources', err)
