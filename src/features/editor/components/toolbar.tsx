@@ -31,6 +31,7 @@ import { LocalInferenceStatusPill } from './local-inference-status-pill'
 import { ProjectDebugPanel } from './project-debug-panel'
 import { SettingsDialog } from './settings-dialog'
 import { ShortcutsDialog } from './shortcuts-dialog'
+import { BeginnerTutorial } from './beginner-tutorial'
 import { UnsavedChangesDialog } from './unsaved-changes-dialog'
 import { WorkspaceSwitcher } from './workspace-switcher'
 import { WhatsNewDialog } from './whats-new-dialog'
@@ -269,6 +270,7 @@ export const Toolbar = memo(function Toolbar({
         <Separator orientation="vertical" className="h-5" />
 
         {/* Utility */}
+        <BeginnerTutorial />
         <Button variant="outline" size="icon" className="h-7 w-7" asChild>
           <a
             href="/docs"
@@ -364,7 +366,7 @@ export const Toolbar = memo(function Toolbar({
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button size="sm" className="gap-1.5 glow-primary-sm">
+            <Button data-tutorial-export size="sm" className="gap-1.5 glow-primary-sm">
               <Download className="h-4 w-4" />
               {t('toolbar.export')}
               <ChevronDown className="h-3 w-3" />
