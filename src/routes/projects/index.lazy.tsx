@@ -263,6 +263,17 @@ function ProjectsIndex() {
               />
             </Link>
             <div className="flex items-center gap-3">
+              <Button variant="outline" size="lg" className="gap-2 px-4" asChild>
+                <a
+                  href="https://impossible-shot.lovable.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Open The Impossible Shot in a new tab"
+                >
+                  ↗ Back to The Impossible Shot
+                </a>
+              </Button>
+
               <LanguageSwitcher size="md" align="end" side="bottom" />
 
               <Separator orientation="vertical" className="h-6" />
